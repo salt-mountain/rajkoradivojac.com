@@ -5,11 +5,23 @@ export interface BuyLink {
 
 export type BookCategory = "beekeeping" | "children" | "coloring";
 
+export interface ReviewPublication {
+  /** Publication name, e.g. a magazine. */
+  name: string;
+  /** Issue and page, shown after the name. */
+  issue: string;
+  coverImage: string;
+  /** Scan of the printed review, shown in a modal. */
+  scanImage: string;
+}
+
 export interface BookReview {
-  quote: string;
+  /** Pull quotes; more than one renders as a list. */
+  quotes: string[];
   author: string;
   /** Reviewer credential / title, shown under the name. */
   title?: string;
+  publication?: ReviewPublication;
 }
 
 export interface Book {
@@ -29,8 +41,8 @@ export interface Book {
   inDevelopment?: boolean;
   /** Publisher name; when set, the section shows a "Published by …" badge. */
   publisher?: string;
-  /** Featured review / endorsement, highlighted in the book section. */
-  review?: BookReview;
+  /** Featured reviews / endorsements, highlighted in the book section. */
+  reviews?: BookReview[];
 }
 
 export const books: Book[] = [
@@ -59,12 +71,29 @@ export const books: Book[] = [
     ],
     hasExcerpt: false,
     publisher: "Northern Bee Books",
-    review: {
-      quote:
-        "There are many books available for people interested in beekeeping, but this one stands out as an excellent resource for beginners. The information is accurate, well organized, and presented in a way that is easy to read and understand. The accompanying photographs complement the text and help guide readers through each topic, making complex concepts easier to grasp. What I appreciated most was the author's honest, practical approach. He shares his extensive experience with humility and kindness, offering clear guidance that makes you feel as though you are sitting across the table having a conversation with him. I highly recommend this book to anyone who is new to beekeeping and looking for a reliable, approachable guide to getting started.",
-      author: "Jennifer Berry, PhD",
-      title: "Adjunct Professor, Research Professional — UGA Bee Lab",
-    },
+    reviews: [
+      {
+        quotes: [
+          "There are many books available for people interested in beekeeping, but this one stands out as an excellent resource for beginners. The information is accurate, well organized, and presented in a way that is easy to read and understand. The accompanying photographs complement the text and help guide readers through each topic, making complex concepts easier to grasp. What I appreciated most was the author's honest, practical approach. He shares his extensive experience with humility and kindness, offering clear guidance that makes you feel as though you are sitting across the table having a conversation with him. I highly recommend this book to anyone who is new to beekeeping and looking for a reliable, approachable guide to getting started.",
+        ],
+        author: "Jennifer Berry, PhD",
+        title: "Adjunct Professor, Research Professional — UGA Bee Lab",
+      },
+      {
+        quotes: [
+          "This book is an inviting and accurate resource for each of us.",
+          "… from a real beekeeper with real experience …",
+          "I think it is a valuable book for short-term and long-term use.",
+        ],
+        author: "Jerry Hayes",
+        publication: {
+          name: "Bee Culture",
+          issue: "December 2026, p. 8",
+          coverImage: "/images/press/bee-culture-2026-12-cover.jpg",
+          scanImage: "/images/press/bee-culture-2026-12-review.jpg",
+        },
+      },
+    ],
   },
   {
     id: "book-9",
