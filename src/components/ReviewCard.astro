@@ -8,17 +8,27 @@ interface Props {
 }
 
 const { review, bookTitle } = Astro.props;
+const { publication } = review;
 
-const reviewLabel = bookTitle ? `Review: ${bookTitle}` : "Review";
+const reviewLabel = publication
+  ? `Featured in ${publication.name}`
+  : bookTitle
+    ? `Review: ${bookTitle}`
+    : "Review";
+const scanAlt = publication
+  ? `${publication.name} review by ${review.author}, ${publication.issue}`
+  : "";
 ---
 
 <figure class="relative mb-8 rounded-xl border border-primary/30 bg-gradient-to-br from-primary/10 to-transparent p-6 sm:p-7 shadow-lg">
-  <span
-    class="pointer-events-none absolute top-2 left-4 font-serif text-6xl leading-none text-primary/30 select-none"
-    aria-hidden="true"
-  >
-    &ldquo;
-  </span>
+  {!publication && (
+    <span
+      class="pointer-events-none absolute top-2 left-4 font-serif text-6xl leading-none text-primary/30 select-none"
+      aria-hidden="true"
+    >
+      &ldquo;
+    </span>
+  )}
   <div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
     <div class="inline-flex items-center gap-2">
       <span class="h-px w-6 flex-shrink-0 bg-primary/50"></span>
@@ -26,27 +36,102 @@ const reviewLabel = bookTitle ? `Review: ${bookTitle}` : "Review";
         {reviewLabel}
       </span>
     </div>
-    <div
-      class="flex items-center gap-0.5 text-primary"
-      aria-label="5 out of 5 stars"
-    >
-      {[0, 1, 2, 3, 4].map(() => (
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.959a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.364 1.118l1.287 3.958c.3.922-.755 1.688-1.54 1.118l-3.367-2.446a1 1 0 00-1.176 0l-3.367 2.446c-.784.57-1.838-.196-1.539-1.118l1.287-3.958a1 1 0 00-.364-1.118L2.346 9.386c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.959z" />
-        </svg>
-      ))}
-    </div>
+    {!publication && (
+      <div
+        class="flex items-center gap-0.5 text-primary"
+        aria-label="5 out of 5 stars"
+      >
+        {[0, 1, 2, 3, 4].map(() => (
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.959a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.364 1.118l1.287 3.958c.3.922-.755 1.688-1.54 1.118l-3.367-2.446a1 1 0 00-1.176 0l-3.367 2.446c-.784.57-1.838-.196-1.539-1.118l1.287-3.958a1 1 0 00-.364-1.118L2.346 9.386c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.959z" />
+          </svg>
+        ))}
+      </div>
+    )}
   </div>
-  <blockquote class="relative font-serif italic text-gray-200 leading-relaxed">
-    {review.quote}
-  </blockquote>
-  <figcaption class="mt-5 flex items-center gap-3 not-italic">
-    <span class="h-8 w-px bg-primary/40"></span>
-    <span>
-      <span class="block text-white font-semibold">{review.author}</span>
-      {review.title && (
-        <span class="block text-gray-400 text-sm">{review.title}</span>
-      )}
-    </span>
-  </figcaption>
+
+  {publication ? (
+    <div class="flex flex-col sm:flex-row gap-5 sm:gap-6">
+      <button
+        type="button"
+        class="review-scan-trigger group flex-shrink-0 self-start w-28 sm:w-32"
+        data-scan-src={publication.scanImage}
+        data-scan-alt={scanAlt}
+        aria-label={`Open the full review in ${publication.name}`}
+      >
+        <img
+          src={publication.coverImage}
+          alt={`Cover of ${publication.name}`}
+          class="w-full rounded shadow-xl ring-1 ring-primary/20 transition-transform duration-300 group-hover:scale-105"
+          loading="lazy"
+        />
+      </button>
+      <div class="flex-1">
+        <ul class="space-y-3">
+          {review.quotes.map((quote, i) => (
+            <li>
+              {i > 0 && (
+                <span
+                  class="mb-3 block h-px w-6 bg-primary/40"
+                  aria-hidden="true"
+                />
+              )}
+              <blockquote class="font-serif italic text-gray-200 text-lg leading-snug">
+                &ldquo;{quote}&rdquo;
+              </blockquote>
+            </li>
+          ))}
+        </ul>
+        <figcaption class="mt-5 flex items-center gap-3 not-italic">
+          <span class="h-8 w-px bg-primary/40"></span>
+          <span>
+            <span class="block text-white font-semibold">{review.author}</span>
+            <span class="block text-gray-400 text-sm">
+              <cite class="not-italic">{publication.name}</cite> ·{" "}
+              {publication.issue}
+            </span>
+          </span>
+        </figcaption>
+        <button
+          type="button"
+          class="review-scan-trigger mt-5 inline-flex items-center gap-2 text-primary text-sm font-semibold uppercase tracking-wider hover:text-accent transition-colors"
+          data-scan-src={publication.scanImage}
+          data-scan-alt={scanAlt}
+        >
+          Read the full review
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M17 8l4 4m0 0l-4 4m4-4H3"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+  ) : (
+    <>
+      {review.quotes.map((quote) => (
+        <blockquote class="relative font-serif italic text-gray-200 leading-relaxed">
+          {quote}
+        </blockquote>
+      ))}
+      <figcaption class="mt-5 flex items-center gap-3 not-italic">
+        <span class="h-8 w-px bg-primary/40"></span>
+        <span>
+          <span class="block text-white font-semibold">{review.author}</span>
+          {review.title && (
+            <span class="block text-gray-400 text-sm">{review.title}</span>
+          )}
+        </span>
+      </figcaption>
+    </>
+  )}
 </figure>

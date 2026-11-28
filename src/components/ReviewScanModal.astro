@@ -1,0 +1,81 @@
+---
+---
+
+<div
+  id="review-scan-modal"
+  class="fixed inset-0 z-[100] hidden items-start justify-center overflow-y-auto bg-black/90 backdrop-blur-sm p-4 sm:p-8"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Full review"
+>
+  <div class="relative mt-12 w-full max-w-4xl">
+    <button
+      id="review-scan-close"
+      type="button"
+      class="absolute -top-11 right-0 text-gray-300 hover:text-primary transition-colors flex items-center gap-2 text-sm"
+      aria-label="Close review"
+    >
+      <span class="uppercase tracking-wider">Close</span>
+      <svg
+        class="w-6 h-6"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M6 18L18 6M6 6l12 12"
+        ></path>
+      </svg>
+    </button>
+    <img
+      id="review-scan-img"
+      src=""
+      alt=""
+      class="w-full h-auto rounded-lg shadow-2xl"
+    />
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById("review-scan-modal");
+  const img = document.getElementById(
+    "review-scan-img",
+  ) as HTMLImageElement | null;
+  const closeBtn = document.getElementById("review-scan-close");
+  let opener: HTMLElement | null = null;
+
+  function openScan(trigger: HTMLElement) {
+    if (!modal || !img) return;
+    opener = trigger;
+    img.src = trigger.dataset.scanSrc ?? "";
+    img.alt = trigger.dataset.scanAlt ?? "";
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+    document.body.style.overflow = "hidden";
+    closeBtn?.focus();
+  }
+
+  function closeScan() {
+    if (!modal || !img || modal.classList.contains("hidden")) return;
+    img.src = "";
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+    document.body.style.overflow = "";
+    opener?.focus();
+  }
+
+  document
+    .querySelectorAll<HTMLElement>(".review-scan-trigger")
+    .forEach((el) => el.addEventListener("click", () => openScan(el)));
+
+  closeBtn?.addEventListener("click", closeScan);
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) closeScan();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeScan();
+  });
+</script>

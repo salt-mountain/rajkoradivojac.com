@@ -115,9 +115,9 @@ function highlight(text: string): Array<{ text: string; bold: boolean }> {
           </div>
         )
       )}
-      {book.review && (
-        <ReviewCard review={book.review} bookTitle={book.title} />
-      )}
+      {book.reviews?.map((review) => (
+        <ReviewCard review={review} bookTitle={book.title} />
+      ))}
       {book.description.includes("\n\n") ? (
         book.description.split("\n\n").map((paragraph: string) => {
           const lines = paragraph.split("\n");
