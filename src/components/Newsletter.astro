@@ -1,12 +1,12 @@
 ---
 ---
 
-<section id="newsletter" class="py-24 px-4 sm:px-6 bg-navy-950">
+<section id="newsletter" class="py-24 px-4 sm:px-6 bg-page">
   <div class="max-w-2xl mx-auto text-center">
-    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-4">
+    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-heading mb-4">
       Stay in Touch
     </h2>
-    <p class="text-gray-400 mb-8 leading-relaxed">
+    <p class="text-muted mb-8 leading-relaxed">
       Join Rajko's mailing list for updates on new releases, events, and
       exclusive content. Be the first to know when a new book is on the way.
     </p>
@@ -20,7 +20,7 @@
         type="email"
         name="email"
         required
-        class="flex-1 px-4 py-3 bg-navy-800 border border-navy-600 rounded text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-colors"
+        class="flex-1 px-4 py-3 bg-surface border border-edge rounded text-heading placeholder-faint focus:outline-none focus:border-primary transition-colors"
         placeholder="your@email.com"
       />
       <!-- Honeypot -->
@@ -35,20 +35,20 @@
       <button
         id="newsletter-submit"
         type="submit"
-        class="px-8 py-3 bg-primary text-navy-950 font-semibold uppercase tracking-wider text-sm rounded hover:bg-accent transition-colors duration-200 whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed"
+        class="px-8 py-3 bg-primary text-on-primary font-semibold uppercase tracking-wider text-sm rounded hover:bg-accent transition-colors duration-200 whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed"
       >
         Subscribe
       </button>
     </form>
     <p id="newsletter-message" class="text-sm mt-4 hidden"></p>
-    <p id="newsletter-privacy" class="text-xs text-gray-500 mt-4">
+    <p id="newsletter-privacy" class="text-xs text-faint mt-4">
       We respect your privacy. Unsubscribe anytime.
     </p>
 
     <!-- Contact info -->
-    <div class="mt-16 pt-8 border-t border-navy-700">
-      <h3 class="font-serif text-xl text-white mb-4">Contact</h3>
-      <p class="text-gray-400 text-sm mb-4">
+    <div class="mt-16 pt-8 border-t border-rule">
+      <h3 class="font-serif text-xl text-heading mb-4">Contact</h3>
+      <p class="text-muted text-sm mb-4">
         For press inquiries, speaking engagements, or other questions:
       </p>
       <a
@@ -73,8 +73,8 @@
   function show(text: string, ok: boolean) {
     if (!message) return;
     message.textContent = text;
-    message.classList.remove("hidden", "text-green-400", "text-red-400");
-    message.classList.add(ok ? "text-green-400" : "text-red-400");
+    message.classList.remove("hidden", "text-success", "text-danger");
+    message.classList.add(ok ? "text-success" : "text-danger");
   }
 
   form?.addEventListener("submit", async (e) => {

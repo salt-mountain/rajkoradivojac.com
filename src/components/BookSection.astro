@@ -53,7 +53,7 @@ function highlight(text: string): Array<{ text: string; bold: boolean }> {
   class:list={[
     "px-4 sm:px-6",
     sectionTitle ? "pt-16 pb-24" : "py-24",
-    index % 2 === 0 ? "bg-navy-950" : "bg-navy-900",
+    index % 2 === 0 ? "bg-page" : "bg-band",
   ]}
 >
   {sectionTitle && (
@@ -88,7 +88,7 @@ function highlight(text: string): Array<{ text: string; bold: boolean }> {
 
     <!-- Book info -->
     <div class="flex-1 max-w-xl">
-      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-2">
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-heading mb-2">
         {book.title}
       </h2>
       {book.subtitle && (
@@ -125,7 +125,7 @@ function highlight(text: string): Array<{ text: string; bold: boolean }> {
             lines.length > 1 && lines.every((l) => l.startsWith("- "));
           if (isList) {
             return (
-              <ul class="list-disc list-outside pl-5 text-gray-300 leading-relaxed mb-4 space-y-1">
+              <ul class="list-disc list-outside pl-5 text-copy leading-relaxed mb-4 space-y-1">
                 {lines.map((l) => (
                   <li>{l.slice(2)}</li>
                 ))}
@@ -133,10 +133,10 @@ function highlight(text: string): Array<{ text: string; bold: boolean }> {
             );
           }
           return (
-            <p class="text-gray-300 leading-relaxed mb-4">
+            <p class="text-copy leading-relaxed mb-4">
               {highlight(paragraph).map((run) =>
                 run.bold ? (
-                  <strong class="text-white">{run.text}</strong>
+                  <strong class="text-heading">{run.text}</strong>
                 ) : (
                   run.text
                 ),
@@ -145,10 +145,10 @@ function highlight(text: string): Array<{ text: string; bold: boolean }> {
           );
         })
       ) : (
-        <p class="text-gray-300 leading-relaxed mb-8">
+        <p class="text-copy leading-relaxed mb-8">
           {highlight(book.description).map((run) =>
             run.bold ? (
-              <strong class="text-white">{run.text}</strong>
+              <strong class="text-heading">{run.text}</strong>
             ) : (
               run.text
             ),
@@ -159,7 +159,7 @@ function highlight(text: string): Array<{ text: string; bold: boolean }> {
       <div class="flex flex-wrap gap-4 mt-4">
         {book.hasExcerpt && (
           <button
-            class="excerpt-btn inline-flex items-center justify-center px-6 py-3 border border-primary text-primary font-semibold uppercase tracking-wider text-sm rounded hover:bg-primary hover:text-navy-950 transition-colors duration-200"
+            class="excerpt-btn inline-flex items-center justify-center px-6 py-3 border border-primary text-primary font-semibold uppercase tracking-wider text-sm rounded hover:bg-primary hover:text-on-primary transition-colors duration-200"
             data-excerpt-book={book.slug}
             data-excerpt-title={book.title}
           >
@@ -183,7 +183,7 @@ function highlight(text: string): Array<{ text: string; bold: boolean }> {
         {book.inDevelopment ? (
           <a
             href="#newsletter"
-            class="inline-flex items-center justify-center px-6 py-3 bg-primary text-navy-950 font-semibold uppercase tracking-wider text-sm rounded hover:bg-accent transition-colors duration-200"
+            class="inline-flex items-center justify-center px-6 py-3 bg-primary text-on-primary font-semibold uppercase tracking-wider text-sm rounded hover:bg-accent transition-colors duration-200"
           >
             <svg
               class="w-5 h-5 mr-2"
@@ -209,8 +209,8 @@ function highlight(text: string): Array<{ text: string; bold: boolean }> {
               class:list={[
                 "inline-flex items-center justify-center px-6 py-3 font-semibold uppercase tracking-wider text-sm rounded transition-colors duration-200",
                 i === 0
-                  ? "bg-primary text-navy-950 hover:bg-accent"
-                  : "border border-primary text-primary hover:bg-primary hover:text-navy-950",
+                  ? "bg-primary text-on-primary hover:bg-accent"
+                  : "border border-primary text-primary hover:bg-primary hover:text-on-primary",
               ]}
             >
               <svg

@@ -8,7 +8,7 @@ const coloringBooks = books.filter((b) => b.category === "coloring");
 
 <nav
   id="main-nav"
-  class="fixed top-0 left-0 right-0 z-50 bg-navy-950/95 backdrop-blur-sm border-b border-navy-700 transition-all duration-300"
+  class="fixed top-0 left-0 right-0 z-50 bg-page/95 backdrop-blur-sm border-b border-rule transition-all duration-300"
 >
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
     <div class="flex items-center justify-between h-16">
@@ -22,7 +22,7 @@ const coloringBooks = books.filter((b) => b.category === "coloring");
       <!-- Mobile menu button -->
       <button
         id="mobile-menu-btn"
-        class="md:hidden text-gray-300 hover:text-primary transition-colors"
+        class="md:hidden text-copy hover:text-primary transition-colors"
         aria-label="Toggle menu"
       >
         <svg
@@ -47,7 +47,7 @@ const coloringBooks = books.filter((b) => b.category === "coloring");
         <div class="relative" id="books-dropdown">
           <button
             id="books-dropdown-btn"
-            class="text-sm uppercase tracking-wider text-gray-400 hover:text-primary transition-colors duration-200 flex items-center gap-1"
+            class="text-sm uppercase tracking-wider text-muted hover:text-primary transition-colors duration-200 flex items-center gap-1"
           >
             Books
             <svg
@@ -67,7 +67,7 @@ const coloringBooks = books.filter((b) => b.category === "coloring");
           </button>
           <div
             id="books-dropdown-menu"
-            class="hidden absolute top-full left-0 mt-2 min-w-56 bg-navy-800 border border-navy-600 rounded-lg shadow-xl py-2"
+            class="hidden absolute top-full left-0 mt-2 min-w-56 bg-surface border border-edge rounded-lg shadow-xl py-2"
           >
             <div class="px-4 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary/80">
               Beekeeping
@@ -75,31 +75,31 @@ const coloringBooks = books.filter((b) => b.category === "coloring");
             {beekeepingBooks.map((book) => (
               <a
                 href={`#${book.id}`}
-                class="books-dropdown-link block px-4 py-2 text-sm text-gray-400 hover:text-primary hover:bg-navy-700 transition-colors duration-200"
+                class="books-dropdown-link block px-4 py-2 text-sm text-muted hover:text-primary hover:bg-raised transition-colors duration-200"
               >
                 {book.title}
               </a>
             ))}
-            <div class="my-2 border-t border-navy-600"></div>
+            <div class="my-2 border-t border-edge"></div>
             <div class="px-4 pt-1 pb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary/80">
               Children's Books
             </div>
             {childrensBooks.map((book) => (
               <a
                 href={`#${book.id}`}
-                class="books-dropdown-link block px-4 py-2 text-sm text-gray-400 hover:text-primary hover:bg-navy-700 transition-colors duration-200"
+                class="books-dropdown-link block px-4 py-2 text-sm text-muted hover:text-primary hover:bg-raised transition-colors duration-200"
               >
                 {book.title}
               </a>
             ))}
-            <div class="my-2 border-t border-navy-600"></div>
+            <div class="my-2 border-t border-edge"></div>
             <div class="px-4 pt-1 pb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary/80">
               Cozy Coloring Books
             </div>
             {coloringBooks.map((book) => (
               <a
                 href={`#${book.id}`}
-                class="books-dropdown-link block px-4 py-2 text-sm text-gray-400 hover:text-primary hover:bg-navy-700 transition-colors duration-200"
+                class="books-dropdown-link block px-4 py-2 text-sm text-muted hover:text-primary hover:bg-raised transition-colors duration-200"
               >
                 {book.title}
               </a>
@@ -109,19 +109,19 @@ const coloringBooks = books.filter((b) => b.category === "coloring");
 
         <a
           href="#media"
-          class="text-sm uppercase tracking-wider text-gray-400 hover:text-primary transition-colors duration-200"
+          class="text-sm uppercase tracking-wider text-muted hover:text-primary transition-colors duration-200"
         >
           Media
         </a>
         <a
           href="#about"
-          class="text-sm uppercase tracking-wider text-gray-400 hover:text-primary transition-colors duration-200"
+          class="text-sm uppercase tracking-wider text-muted hover:text-primary transition-colors duration-200"
         >
           About
         </a>
         <a
           href="#newsletter"
-          class="text-sm uppercase tracking-wider text-gray-400 hover:text-primary transition-colors duration-200"
+          class="text-sm uppercase tracking-wider text-muted hover:text-primary transition-colors duration-200"
         >
           Contact
         </a>
@@ -137,48 +137,48 @@ const coloringBooks = books.filter((b) => b.category === "coloring");
         {beekeepingBooks.map((book) => (
           <a
             href={`#${book.id}`}
-            class="mobile-nav-link text-sm uppercase tracking-wider text-gray-400 hover:text-primary transition-colors duration-200"
+            class="mobile-nav-link text-sm uppercase tracking-wider text-muted hover:text-primary transition-colors duration-200"
           >
             {book.title}
           </a>
         ))}
-        <div class="pt-2 border-t border-navy-700 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary/80">
+        <div class="pt-2 border-t border-rule text-[10px] font-semibold uppercase tracking-[0.2em] text-primary/80">
           Children's Books
         </div>
         {childrensBooks.map((book) => (
           <a
             href={`#${book.id}`}
-            class="mobile-nav-link text-sm uppercase tracking-wider text-gray-400 hover:text-primary transition-colors duration-200"
+            class="mobile-nav-link text-sm uppercase tracking-wider text-muted hover:text-primary transition-colors duration-200"
           >
             {book.title}
           </a>
         ))}
-        <div class="pt-2 border-t border-navy-700 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary/80">
+        <div class="pt-2 border-t border-rule text-[10px] font-semibold uppercase tracking-[0.2em] text-primary/80">
           Cozy Coloring Books
         </div>
         {coloringBooks.map((book) => (
           <a
             href={`#${book.id}`}
-            class="mobile-nav-link text-sm uppercase tracking-wider text-gray-400 hover:text-primary transition-colors duration-200"
+            class="mobile-nav-link text-sm uppercase tracking-wider text-muted hover:text-primary transition-colors duration-200"
           >
             {book.title}
           </a>
         ))}
         <a
           href="#media"
-          class="mobile-nav-link text-sm uppercase tracking-wider text-gray-400 hover:text-primary transition-colors duration-200"
+          class="mobile-nav-link text-sm uppercase tracking-wider text-muted hover:text-primary transition-colors duration-200"
         >
           Media
         </a>
         <a
           href="#about"
-          class="mobile-nav-link text-sm uppercase tracking-wider text-gray-400 hover:text-primary transition-colors duration-200"
+          class="mobile-nav-link text-sm uppercase tracking-wider text-muted hover:text-primary transition-colors duration-200"
         >
           About
         </a>
         <a
           href="#newsletter"
-          class="mobile-nav-link text-sm uppercase tracking-wider text-gray-400 hover:text-primary transition-colors duration-200"
+          class="mobile-nav-link text-sm uppercase tracking-wider text-muted hover:text-primary transition-colors duration-200"
         >
           Contact
         </a>

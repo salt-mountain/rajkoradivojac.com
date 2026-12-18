@@ -14,7 +14,7 @@ const blurb =
   "Recorded lectures, television features, video, and photos from Rajko's beekeeping.";
 ---
 
-<section id="media" class="py-24 px-4 sm:px-6 bg-navy-950">
+<section id="media" class="py-24 px-4 sm:px-6 bg-page">
   <div class="max-w-6xl mx-auto">
     <div class="text-center mb-4">
       <div class="flex items-center justify-center gap-4 mb-6">
@@ -24,10 +24,10 @@ const blurb =
         </h3>
         <span class="h-px w-12 bg-primary/40"></span>
       </div>
-      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-heading mb-3">
         {heading}
       </h2>
-      <p class="text-gray-400 max-w-2xl mx-auto">{blurb}</p>
+      <p class="text-muted max-w-2xl mx-auto">{blurb}</p>
     </div>
 
     <!-- Filter pills -->
@@ -88,7 +88,7 @@ const blurb =
               data-video-title={video.title}
               data-no-embed={video.noEmbed ? "true" : undefined}
             >
-              <div class="relative aspect-video overflow-hidden rounded-lg bg-navy-800 shadow-lg">
+              <div class="relative aspect-video overflow-hidden rounded-lg bg-surface shadow-lg">
                 <img
                   src={
                     video.customThumbnail
@@ -104,12 +104,12 @@ const blurb =
                   loading="lazy"
                   class="yt-thumb w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent" />
+                <div class="absolute inset-0 bg-gradient-to-t from-scrim/70 via-transparent to-transparent" />
                 <div class="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors duration-200" />
                 <div class="absolute inset-0 flex items-center justify-center">
                   <div class="w-16 h-16 rounded-full bg-primary/90 group-hover:bg-primary flex items-center justify-center shadow-xl transition-transform duration-200 group-hover:scale-110">
                     <svg
-                      class="w-7 h-7 text-navy-950 ml-1"
+                      class="w-7 h-7 text-on-primary ml-1"
                       fill="currentColor"
                       viewBox="0 0 24 24"
                     >
@@ -117,16 +117,16 @@ const blurb =
                     </svg>
                   </div>
                 </div>
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-navy-950/85 text-primary text-[10px] font-semibold uppercase tracking-widest">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-page/85 text-primary text-[10px] font-semibold uppercase tracking-widest">
                   {video.type === "lecture" ? "Lecture" : "TV"}
                 </span>
               </div>
               <div class="mt-4">
-                <h3 class="font-serif text-lg font-semibold text-white group-hover:text-primary transition-colors duration-200 leading-snug">
+                <h3 class="font-serif text-lg font-semibold text-heading group-hover:text-primary transition-colors duration-200 leading-snug">
                   {video.title}
                 </h3>
                 {video.secondaryTitle && (
-                  <p class="text-sm text-gray-400 italic mt-1 leading-snug">
+                  <p class="text-sm text-muted italic mt-1 leading-snug">
                     {video.secondaryTitle}
                   </p>
                 )}
@@ -144,19 +144,19 @@ const blurb =
             data-clip-src={clip.src}
             data-clip-title={clip.title}
           >
-            <div class="relative aspect-video overflow-hidden rounded-lg bg-navy-800 shadow-lg">
+            <div class="relative aspect-video overflow-hidden rounded-lg bg-surface shadow-lg">
               <img
                 src={clip.poster}
                 alt=""
                 loading="lazy"
                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent" />
+              <div class="absolute inset-0 bg-gradient-to-t from-scrim/70 via-transparent to-transparent" />
               <div class="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors duration-200" />
               <div class="absolute inset-0 flex items-center justify-center">
                 <div class="w-16 h-16 rounded-full bg-primary/90 group-hover:bg-primary flex items-center justify-center shadow-xl transition-transform duration-200 group-hover:scale-110">
                   <svg
-                    class="w-7 h-7 text-navy-950 ml-1"
+                    class="w-7 h-7 text-on-primary ml-1"
                     fill="currentColor"
                     viewBox="0 0 24 24"
                   >
@@ -164,7 +164,7 @@ const blurb =
                   </svg>
                 </div>
               </div>
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-navy-950/85 text-primary text-[10px] font-semibold uppercase tracking-widest">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-page/85 text-primary text-[10px] font-semibold uppercase tracking-widest">
                 {clip.type === "tv"
                   ? "TV"
                   : clip.type === "lecture"
@@ -173,11 +173,11 @@ const blurb =
               </span>
             </div>
             <div class="mt-4">
-              <h3 class="font-serif text-lg font-semibold text-white group-hover:text-primary transition-colors duration-200 leading-snug">
+              <h3 class="font-serif text-lg font-semibold text-heading group-hover:text-primary transition-colors duration-200 leading-snug">
                 {clip.title}
               </h3>
               {clip.secondaryTitle && (
-                <p class="text-sm text-gray-400 italic mt-1 leading-snug">
+                <p class="text-sm text-muted italic mt-1 leading-snug">
                   {clip.secondaryTitle}
                 </p>
               )}
@@ -195,7 +195,7 @@ const blurb =
             data-photo-caption={photo.caption ?? ""}
             data-photo-alt={photo.alt ?? "Photo of Rajko Radivojac"}
           >
-            <div class="relative aspect-video overflow-hidden rounded-lg bg-navy-800 shadow-lg">
+            <div class="relative aspect-video overflow-hidden rounded-lg bg-surface shadow-lg">
               <img
                 src={photo.src}
                 alt={photo.alt ?? "Photo of Rajko Radivojac"}
@@ -206,7 +206,7 @@ const blurb =
               <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                 <div class="w-14 h-14 rounded-full bg-primary/90 flex items-center justify-center shadow-xl">
                   <svg
-                    class="w-6 h-6 text-navy-950"
+                    class="w-6 h-6 text-on-primary"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -220,13 +220,13 @@ const blurb =
                   </svg>
                 </div>
               </div>
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-navy-950/85 text-primary text-[10px] font-semibold uppercase tracking-widest">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-page/85 text-primary text-[10px] font-semibold uppercase tracking-widest">
                 Photo
               </span>
             </div>
             {photo.caption && (
               <div class="mt-4">
-                <h3 class="font-serif text-lg font-semibold text-white group-hover:text-primary transition-colors duration-200 leading-snug">
+                <h3 class="font-serif text-lg font-semibold text-heading group-hover:text-primary transition-colors duration-200 leading-snug">
                   {photo.caption}
                 </h3>
               </div>
@@ -280,7 +280,7 @@ const blurb =
       href="#"
       target="_blank"
       rel="noopener noreferrer"
-      class="inline-flex items-center gap-1.5 mt-4 text-sm text-gray-400 hover:text-primary transition-colors"
+      class="inline-flex items-center gap-1.5 mt-4 text-sm text-muted hover:text-primary transition-colors"
     >
       Watch on YouTube
       <svg
@@ -377,8 +377,8 @@ const blurb =
 
 <style>
   .media-filter {
-    border-color: var(--color-navy-600);
-    color: #9ca3af; /* gray-400 */
+    border-color: var(--color-edge);
+    color: var(--color-muted);
   }
   .media-filter:hover {
     border-color: var(--color-primary);
@@ -386,7 +386,7 @@ const blurb =
   }
   .media-filter.is-active {
     background-color: var(--color-primary);
-    color: var(--color-navy-950);
+    color: var(--color-on-primary);
     border-color: transparent;
   }
 </style>

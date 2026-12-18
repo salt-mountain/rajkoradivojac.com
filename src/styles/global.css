@@ -1,25 +1,71 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #d4af37;
-  --color-accent: #f5d060;
-
-  --color-navy-950: #0a0f1e;
-  --color-navy-900: #0f1629;
-  --color-navy-800: #162040;
-  --color-navy-700: #1e2d54;
-  --color-navy-600: #2a3d6b;
-  --color-navy-500: #3a5088;
-
-  --color-gold-50: #fff9e6;
-  --color-gold-100: #fff3cc;
-  --color-gold-200: #ffe699;
-  --color-gold-300: #ffd966;
-  --color-gold-400: #ffcc33;
-  --color-gold-500: #d4af37;
-  --color-gold-600: #b8960a;
-  --color-gold-700: #9a7d08;
+  --color-page: var(--page);
+  --color-band: var(--band);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-rule: var(--rule);
+  --color-edge: var(--edge);
+  --color-heading: var(--heading);
+  --color-body: var(--body);
+  --color-quote: var(--quote);
+  --color-copy: var(--copy);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-on-primary: var(--on-primary);
+  --color-scrim: var(--scrim);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
 
   --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
   --font-sans: "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Pick the active palette in src/data/palette.ts. */
+[data-palette="navy"] {
+  --page: #0a0f1e;
+  --band: #0f1629;
+  --surface: #162040;
+  --raised: #1e2d54;
+  --rule: #1e2d54;
+  --edge: #2a3d6b;
+  --heading: #ffffff;
+  --body: oklch(96.7% 0.003 264.542);
+  --quote: oklch(92.8% 0.006 264.531);
+  --copy: oklch(87.2% 0.01 258.338);
+  --muted: oklch(70.7% 0.022 261.325);
+  --faint: oklch(55.1% 0.027 264.364);
+  --primary: #d4af37;
+  --accent: #f5d060;
+  --on-primary: #0a0f1e;
+  --scrim: #0a0f1e;
+  --success: oklch(79.2% 0.209 151.711);
+  --danger: oklch(70.4% 0.191 22.216);
+  --warning: oklch(82.8% 0.189 84.429);
+}
+
+[data-palette="parchment"] {
+  --page: #fbf7ef;
+  --band: #f2e9d8;
+  --surface: #fffcf6;
+  --raised: #f7f0e3;
+  --rule: #f7f0e3;
+  --edge: #dccfb6;
+  --heading: #2a1d10;
+  --body: #30251a;
+  --quote: #3a2e21;
+  --copy: #45392b;
+  --muted: #65574a;
+  --faint: #8c7d6b;
+  --primary: #8a5300;
+  --accent: #6e4200;
+  --on-primary: #fbf7ef;
+  --scrim: #1e1914;
+  --success: #15803d;
+  --danger: #b91c1c;
+  --warning: #b45309;
 }
