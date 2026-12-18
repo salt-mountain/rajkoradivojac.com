@@ -76,7 +76,7 @@ const scanAlt = publication
                   aria-hidden="true"
                 />
               )}
-              <blockquote class="font-serif italic text-gray-200 text-lg leading-snug">
+              <blockquote class="font-serif italic text-quote text-lg leading-snug">
                 &ldquo;{quote}&rdquo;
               </blockquote>
             </li>
@@ -85,8 +85,10 @@ const scanAlt = publication
         <figcaption class="mt-5 flex items-center gap-3 not-italic">
           <span class="h-8 w-px bg-primary/40"></span>
           <span>
-            <span class="block text-white font-semibold">{review.author}</span>
-            <span class="block text-gray-400 text-sm">
+            <span class="block text-heading font-semibold">
+              {review.author}
+            </span>
+            <span class="block text-muted text-sm">
               <cite class="not-italic">{publication.name}</cite> ·{" "}
               {publication.issue}
             </span>
@@ -119,16 +121,16 @@ const scanAlt = publication
   ) : (
     <>
       {review.quotes.map((quote) => (
-        <blockquote class="relative font-serif italic text-gray-200 leading-relaxed">
+        <blockquote class="relative font-serif italic text-quote leading-relaxed">
           {quote}
         </blockquote>
       ))}
       <figcaption class="mt-5 flex items-center gap-3 not-italic">
         <span class="h-8 w-px bg-primary/40"></span>
         <span>
-          <span class="block text-white font-semibold">{review.author}</span>
+          <span class="block text-heading font-semibold">{review.author}</span>
           {review.title && (
-            <span class="block text-gray-400 text-sm">{review.title}</span>
+            <span class="block text-muted text-sm">{review.title}</span>
           )}
         </span>
       </figcaption>

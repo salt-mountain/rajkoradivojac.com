@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { activePalette } from "../data/palette";
 
 interface Props {
   title: string;
@@ -9,7 +10,7 @@ const { title } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-palette={activePalette}>
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content="Rajko Radivojac — Author" />
@@ -17,7 +18,7 @@ const { title } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
-  <body class="bg-navy-950 text-gray-100 font-sans antialiased">
+  <body class="bg-page text-body font-sans antialiased">
     <slot />
   </body>
 </html>
