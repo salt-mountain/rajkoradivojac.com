@@ -15,7 +15,6 @@
     "domainName": "rajkoradivojac.com",
     "mailFromSubdomain": "mail",
     "region": "us-east-1",
-    "cloudflareZoneId": "REPLACE_WITH_ZONE_ID",
     "@aws-cdk/core:newStyleStackSynthesis": true
   }
 }
