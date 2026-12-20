@@ -21,9 +21,11 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
 
   await markSubscriberConfirmed(env, payload.sid);
 
-  if (payload.book) {
-    await confirmExcerptRequest(env, payload.sid, payload.book);
-
+  // Repeat clicks find nothing pending.
+  if (
+    payload.book &&
+    (await confirmExcerptRequest(env, payload.sid, payload.book))
+  ) {
     // Deliver the excerpt now. Best-effort: a send failure is recorded on the request
     // row but must not block the confirmation redirect.
     const [subscriber, book] = await Promise.all([

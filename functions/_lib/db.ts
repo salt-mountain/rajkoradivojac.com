@@ -295,15 +295,16 @@ export async function unsubscribeByToken(
     .run();
 }
 
-/** Clear the unsubscribed flag and confirm the subscriber (used by resubscribe). */
-export async function resubscribe(env: Env, id: number): Promise<void> {
-  await env.DB.prepare(
+/** Resubscribe; false if already subscribed. */
+export async function resubscribe(env: Env, id: number): Promise<boolean> {
+  const res = await env.DB.prepare(
     `UPDATE subscribers
      SET unsubscribed_at = NULL, confirmed_at = COALESCE(confirmed_at, datetime('now'))
-     WHERE id = ?`,
+     WHERE id = ? AND unsubscribed_at IS NOT NULL`,
   )
     .bind(id)
     .run();
+  return res.meta.changes > 0;
 }
 
 export async function markSubscriberConfirmed(
@@ -317,19 +318,20 @@ export async function markSubscriberConfirmed(
     .run();
 }
 
-/** Move a pending excerpt request to confirmed (delivery then marks it sent). */
+/** Confirm a pending request; false if none. */
 export async function confirmExcerptRequest(
   env: Env,
   subscriberId: number,
   bookSlug: string,
-): Promise<void> {
-  await env.DB.prepare(
+): Promise<boolean> {
+  const res = await env.DB.prepare(
     `UPDATE excerpt_requests
      SET confirmed_at = datetime('now'), status = 'confirmed'
      WHERE subscriber_id = ? AND book_slug = ? AND status = 'pending'`,
   )
     .bind(subscriberId, bookSlug)
     .run();
+  return res.meta.changes > 0;
 }
 
 // Update the most recent not-yet-sent request for this (subscriber, book).
