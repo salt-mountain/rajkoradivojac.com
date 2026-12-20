@@ -53,7 +53,8 @@ bash scripts/create-access-key.sh
 
 ## Config
 
-Context values live in `cdk.json` (`domainName`, `mailFromSubdomain`, `region`,
-`cloudflareZoneId`). The zone id is not a secret. The Cloudflare API token is **not**
-here — it's in AWS Secrets Manager (`rajko/cloudflare-api-token`) and read by
-`apply-dns.ts` via the AWS CLI at runtime.
+Context values live in `cdk.json` (`domainName`, `mailFromSubdomain`, `region`).
+The DNS scripts take the zone id, which is not a secret, from the
+`CLOUDFLARE_ZONE_ID` environment variable. The Cloudflare API token is in AWS
+Secrets Manager (`rajko/cloudflare-api-token`), and both scripts read it through
+the AWS CLI at runtime (`scripts/cloudflare-token.ts`).

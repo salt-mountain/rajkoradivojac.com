@@ -159,7 +159,7 @@ export class EmailStack extends cdk.Stack {
     sesAlarm("ComplaintRateAlarm", {
       alarmName: "rajko-ses-complaint-rate",
       description:
-        "SES complaint rate above 0.1% — risk of SES sending suspension.",
+        "SES complaint rate above 0.1% - risk of SES sending suspension.",
       metricName: "Reputation.ComplaintRate",
       statistic: "Average",
       period: cdk.Duration.hours(1),
@@ -167,7 +167,7 @@ export class EmailStack extends cdk.Stack {
     });
     sesAlarm("BounceRateAlarm", {
       alarmName: "rajko-ses-bounce-rate",
-      description: "SES bounce rate above 5% — risk of SES sending suspension.",
+      description: "SES bounce rate above 5% - risk of SES sending suspension.",
       metricName: "Reputation.BounceRate",
       statistic: "Average",
       period: cdk.Duration.hours(1),
@@ -176,7 +176,7 @@ export class EmailStack extends cdk.Stack {
     sesAlarm("SendVolumeAlarm", {
       alarmName: "rajko-ses-daily-send-volume",
       description:
-        "SES sent more than 200 emails in a day — possible sender-key misuse.",
+        "SES sent more than 200 emails in a day - possible sender-key misuse.",
       metricName: "Send",
       statistic: "Sum",
       period: cdk.Duration.days(1),
@@ -219,7 +219,7 @@ export class EmailStack extends cdk.Stack {
     out(
       "AlertsTopicArn",
       alertsTopic.topicArn,
-      "SNS topic for CloudWatch SES alarms — subscribe your alert email here",
+      "SNS topic for CloudWatch SES alarms - subscribe your alert email here",
     );
     out("SenderUserArn", senderUser.userArn, "IAM sender user ARN");
     out("SenderUserName", senderUser.userName, "IAM sender user name");
