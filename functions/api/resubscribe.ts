@@ -17,10 +17,9 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const payload = await verifyActionToken(token, env.HMAC_SECRET);
   if (!payload || payload.action !== "resubscribe") return fail();
 
-  // Clear unsubscribed state and (re)confirm.
-  await resubscribe(env, payload.sid);
+  const changed = await resubscribe(env, payload.sid);
 
-  if (payload.book) {
+  if (changed && payload.book) {
     const [sub, book] = await Promise.all([
       getSubscriberById(env, payload.sid),
       getActiveBook(env, payload.book),

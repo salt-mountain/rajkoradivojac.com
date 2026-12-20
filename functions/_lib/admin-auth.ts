@@ -1,4 +1,5 @@
 import type { Env } from "./types";
+import { base64UrlToBytes } from "./tokens";
 
 export interface AdminContext {
   email: string;
@@ -12,16 +13,6 @@ interface AccessJwtPayload {
 }
 
 const decoder = new TextDecoder();
-
-function base64UrlToBytes(input: string): Uint8Array {
-  let s = input.replace(/-/g, "+").replace(/_/g, "/");
-  const pad = s.length % 4;
-  if (pad) s += "=".repeat(4 - pad);
-  const bin = atob(s);
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return bytes;
-}
 
 function decodeSegment<T>(seg: string): T {
   return JSON.parse(decoder.decode(base64UrlToBytes(seg))) as T;

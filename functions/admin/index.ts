@@ -81,7 +81,7 @@ const html = (adminEmail: string) => `<!doctype html>
 </div>
 
 <script>
-const esc = (s) => (s==null?'':String(s)).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = (s) => (s==null?'':String(s)).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let page = 1;
 const $ = (id) => document.getElementById(id);
 
@@ -107,7 +107,7 @@ async function load(){
       + '<td class="p-3 text-right whitespace-nowrap">'
         + '<button class="text-teal-400 hover:underline mr-3" onclick="detail('+r.id+')">View</button>'
         + (r.unsubscribed_at?'':'<button class="text-amber-400 hover:underline mr-3" onclick="unsub('+r.id+')">Unsub</button>')
-        + '<button class="text-red-400 hover:underline" onclick="del('+r.id+',\\''+esc(r.email)+'\\')">Delete</button>'
+        + '<button class="text-red-400 hover:underline" data-email="'+esc(r.email)+'" onclick="del('+r.id+',this.dataset.email)">Delete</button>'
       + '</td></tr>';
   }).join('') || '<tr><td class="p-4 text-slate-400" colspan="6">No subscribers.</td></tr>';
   const shown = (data.page-1)*data.pageSize;

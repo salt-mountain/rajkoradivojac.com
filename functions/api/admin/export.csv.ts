@@ -3,7 +3,9 @@ import { requireAdmin } from "../../_lib/admin-auth";
 import { listSubscribers } from "../../_lib/db";
 
 function cell(v: unknown): string {
-  const s = v == null ? "" : String(v);
+  let s = v == null ? "" : String(v);
+  // Spreadsheets treat these prefixes as formulas.
+  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 

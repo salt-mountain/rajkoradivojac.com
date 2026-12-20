@@ -22,9 +22,8 @@ interface SubscribeBody {
   email?: string;
   book_slug?: string;
   name?: string;
-  // Honeypot — the form field is named "website"; accept either key.
+  // Honeypot field.
   website?: string;
-  honeypot?: string;
 }
 
 // Public response is ALWAYS this, so subscriber state can't be enumerated.
@@ -44,7 +43,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   // Honeypot: a bot filled the hidden field. Pretend success.
-  if (body.website?.trim() || body.honeypot?.trim()) return ok();
+  if (body.website?.trim()) return ok();
 
   const email = normalizeEmail(body.email ?? "");
   if (!validateEmail(email)) return clientError("invalid_email");
