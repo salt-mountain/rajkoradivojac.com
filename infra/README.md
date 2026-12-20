@@ -15,7 +15,7 @@ CDK app that provisions the AWS-side email infrastructure for rajkoradivojac.com
 - **SNS topics** `ses-bounces` and `ses-complaints`, wired via event destinations
   (BOUNCE/REJECT/DELIVERY → bounces, COMPLAINT → complaints).
 - **IAM sender user** `RajkoEmailSender`, scoped to `ses:SendEmail`/`ses:SendRawEmail`
-  on the verified identity + configuration set only. **No access key in CDK** — mint it
+  on the verified identity + configuration set, from `noreply@` only. **No access key in CDK** — mint it
   once with `scripts/create-access-key.sh` and store it as a Wrangler secret.
 
 The sender user is named with a `RajkoEmail` prefix on purpose: the `rajko-developer`

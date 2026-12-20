@@ -110,6 +110,10 @@ export class EmailStack extends cdk.Stack {
         effect: iam.Effect.ALLOW,
         actions: ["ses:SendEmail", "ses:SendRawEmail"],
         resources: [identityArn, configSetArn],
+        // Matches FROM_EMAIL in wrangler.toml.
+        conditions: {
+          StringEquals: { "ses:FromAddress": `noreply@${domainName}` },
+        },
       }),
     );
 
