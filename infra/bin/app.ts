@@ -4,12 +4,10 @@ import { EmailStack } from "../lib/email-stack";
 
 const app = new cdk.App();
 
-const domainName = app.node.tryGetContext("domainName") ?? "rajkoradivojac.com";
-const mailFromSubdomain = app.node.tryGetContext("mailFromSubdomain") ?? "mail";
-const region =
-  app.node.tryGetContext("region") ??
-  process.env.CDK_DEFAULT_REGION ??
-  "us-east-1";
+// Values come from cdk.json context.
+const domainName = app.node.getContext("domainName");
+const mailFromSubdomain = app.node.getContext("mailFromSubdomain");
+const region = app.node.getContext("region");
 const account = process.env.CDK_DEFAULT_ACCOUNT;
 
 new EmailStack(app, "RajkoEmailStack", {

@@ -13,12 +13,11 @@
  *   npm run apply-dns -- --profile rajko --dry-run
  *   npm run apply-dns -- --outputs=cdk-outputs.json
  */
-import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { getCloudflareToken, getProfile } from "./cloudflare-token";
 
 const STACK_NAME = "RajkoEmailStack";
-const SECRET_ID = "rajko/cloudflare-api-token";
 const CF_API = "https://api.cloudflare.com/client/v4";
 
 type RecordType = "CNAME" | "MX" | "TXT";
@@ -41,12 +40,7 @@ interface CliArgs {
 function parseArgs(argv: string[]): CliArgs {
   const dryRun = argv.includes("--dry-run");
   const overwriteDmarc = argv.includes("--overwrite-dmarc");
-
-  let profile: string | undefined;
-  const profileEq = argv.find((a) => a.startsWith("--profile="));
-  if (profileEq) profile = profileEq.split("=")[1];
-  const profileIdx = argv.indexOf("--profile");
-  if (profileIdx !== -1 && argv[profileIdx + 1]) profile = argv[profileIdx + 1];
+  const profile = getProfile(argv);
 
   const outputsEq = argv.find((a) => a.startsWith("--outputs="));
   const outputsPath = resolve(
@@ -95,28 +89,6 @@ function getOutputs(path: string): Record<string, string> {
     throw new Error(`No outputs for stack "${STACK_NAME}" found in ${path}.`);
   }
   return outputs;
-}
-
-function getCloudflareToken(profile?: string): string {
-  const args = [
-    "secretsmanager",
-    "get-secret-value",
-    "--secret-id",
-    SECRET_ID,
-    "--query",
-    "SecretString",
-    "--output",
-    "text",
-  ];
-  if (profile) args.push("--profile", profile);
-  try {
-    return execFileSync("aws", args, { encoding: "utf8" }).trim();
-  } catch (e) {
-    throw new Error(
-      `Failed to read ${SECRET_ID} from Secrets Manager via the AWS CLI. ` +
-        `Is your \`aws login\` session active? Underlying error: ${(e as Error).message}`,
-    );
-  }
 }
 
 function buildRecords(o: Record<string, string>, domain: string): DnsRecord[] {

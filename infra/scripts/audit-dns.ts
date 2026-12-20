@@ -7,9 +7,8 @@
  *   cd infra
  *   CLOUDFLARE_ZONE_ID=<zone-id> npm run audit-dns -- --profile rajko
  */
-import { execFileSync } from "node:child_process";
+import { getCloudflareToken, getProfile } from "./cloudflare-token";
 
-const SECRET_ID = "rajko/cloudflare-api-token";
 const CF_API = "https://api.cloudflare.com/client/v4";
 const APEX = "rajkoradivojac.com";
 
@@ -19,29 +18,6 @@ interface CfDnsRecord {
   content: string;
   priority?: number;
   proxied?: boolean;
-}
-
-function getProfile(argv: string[]): string | undefined {
-  const eq = argv.find((a) => a.startsWith("--profile="));
-  if (eq) return eq.split("=")[1];
-  const idx = argv.indexOf("--profile");
-  if (idx !== -1 && argv[idx + 1]) return argv[idx + 1];
-  return undefined;
-}
-
-function getCloudflareToken(profile?: string): string {
-  const args = [
-    "secretsmanager",
-    "get-secret-value",
-    "--secret-id",
-    SECRET_ID,
-    "--query",
-    "SecretString",
-    "--output",
-    "text",
-  ];
-  if (profile) args.push("--profile", profile);
-  return execFileSync("aws", args, { encoding: "utf8" }).trim();
 }
 
 async function listRecords(
