@@ -19,9 +19,8 @@ const escape = (s: string) =>
 
 const reviews = books.flatMap((b) => b.reviews ?? []);
 const published = reviews.filter((r) => r.publication);
-const scanned = published.filter(
-  (r) => r.publication!.coverImage && r.publication!.scanImage,
-);
+const covers = published.flatMap((r) => r.publication!.coverImage ?? []);
+const scans = published.flatMap((r) => r.publication!.scanImage ?? []);
 
 describe("book reviews data", () => {
   it("gives every review at least one quote", () => {
@@ -30,10 +29,8 @@ describe("book reviews data", () => {
   });
 
   it("points publication images at real files", () => {
-    for (const { publication } of scanned) {
-      for (const src of [publication!.coverImage!, publication!.scanImage!]) {
-        expect(existsSync(join(ROOT, "public", src)), src).toBe(true);
-      }
+    for (const src of [...covers, ...scans]) {
+      expect(existsSync(join(ROOT, "public", src)), src).toBe(true);
     }
   });
 });
@@ -57,14 +54,13 @@ describe("book reviews on the homepage", () => {
     }
   });
 
-  it("links a scan only where one exists", () => {
-    expect(scanned.length).toBeGreaterThan(0);
-    const scanLinks = html.match(/data-scan-src="/g)?.length ?? 0;
-    expect(scanLinks).toBe(scanned.length * 2);
-    for (const { publication } of scanned) {
-      expect(html).toContain(`src="${publication!.coverImage}"`);
-      expect(html).toContain(`data-scan-src="${publication!.scanImage}"`);
-    }
+  it("shows every cover, linking only to real scans", () => {
+    expect(covers.length).toBeGreaterThan(scans.length);
+    for (const src of covers) expect(html).toContain(`src="${src}"`);
+    const linked = [...html.matchAll(/data-scan-src="([^"]+)"/g)].map(
+      (m) => m[1],
+    );
+    expect(new Set(linked)).toEqual(new Set(scans));
     expect(html).toContain('id="review-scan-modal"');
   });
 });
