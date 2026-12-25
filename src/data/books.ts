@@ -10,7 +10,7 @@ export interface ReviewPublication {
   name: string;
   /** Issue and page, shown after the name. */
   issue: string;
-  /** Magazine cover; shown only with a scan. */
+  /** Magazine cover; opens the scan when both are set. */
   coverImage?: string;
   /** Scan of the printed review, shown in a modal. */
   scanImage?: string;
@@ -104,6 +104,7 @@ export const books: Book[] = [
         publication: {
           name: "American Bee Journal",
           issue: "January 2027, p. 27",
+          coverImage: "/images/press/american-bee-journal-2027-01-cover.jpg",
         },
       },
     ],
