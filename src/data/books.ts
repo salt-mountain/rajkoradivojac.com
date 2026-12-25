@@ -10,9 +10,10 @@ export interface ReviewPublication {
   name: string;
   /** Issue and page, shown after the name. */
   issue: string;
-  coverImage: string;
+  /** Magazine cover; shown only with a scan. */
+  coverImage?: string;
   /** Scan of the printed review, shown in a modal. */
-  scanImage: string;
+  scanImage?: string;
 }
 
 export interface BookReview {
@@ -91,6 +92,18 @@ export const books: Book[] = [
           issue: "December 2026, p. 8",
           coverImage: "/images/press/bee-culture-2026-12-cover.jpg",
           scanImage: "/images/press/bee-culture-2026-12-review.jpg",
+        },
+      },
+      {
+        quotes: [
+          "His information covers each phase of beekeeping and is done well.",
+          "…practical, basic knowledge for a beginning beekeeper.",
+          "The material is simple and understandable, and wisely encourages beginners to have a solid understanding of beekeeping before even considering getting bees.",
+        ],
+        author: "Carol Hrusovszky",
+        publication: {
+          name: "American Bee Journal",
+          issue: "January 2027, p. 27",
         },
       },
     ],
