@@ -14,11 +14,12 @@ const isEven = index % 2 === 0;
 const fullTitle = book.subtitle
   ? `${book.title}: ${book.subtitle}`
   : book.title;
+const description = book.description ?? "";
 const boldTerms = (
   Array.isArray(book.boldInDescription)
     ? book.boldInDescription
     : [book.boldInDescription ?? fullTitle]
-).filter((term) => book.description.includes(term));
+).filter((term) => description.includes(term));
 
 // Split a paragraph into plain/bold runs. Earliest match wins; on a tie the longer
 // term does, so a phrase containing another still bolds as a whole.
@@ -118,43 +119,44 @@ function highlight(text: string): Array<{ text: string; bold: boolean }> {
       {book.reviews?.map((review) => (
         <ReviewCard review={review} bookTitle={book.title} />
       ))}
-      {book.description.includes("\n\n") ? (
-        book.description.split("\n\n").map((paragraph: string) => {
-          const lines = paragraph.split("\n");
-          const isList =
-            lines.length > 1 && lines.every((l) => l.startsWith("- "));
-          if (isList) {
+      {description &&
+        (description.includes("\n\n") ? (
+          description.split("\n\n").map((paragraph: string) => {
+            const lines = paragraph.split("\n");
+            const isList =
+              lines.length > 1 && lines.every((l) => l.startsWith("- "));
+            if (isList) {
+              return (
+                <ul class="list-disc list-outside pl-5 text-copy leading-relaxed mb-4 space-y-1">
+                  {lines.map((l) => (
+                    <li>{l.slice(2)}</li>
+                  ))}
+                </ul>
+              );
+            }
             return (
-              <ul class="list-disc list-outside pl-5 text-copy leading-relaxed mb-4 space-y-1">
-                {lines.map((l) => (
-                  <li>{l.slice(2)}</li>
-                ))}
-              </ul>
+              <p class="text-copy leading-relaxed mb-4">
+                {highlight(paragraph).map((run) =>
+                  run.bold ? (
+                    <strong class="text-heading">{run.text}</strong>
+                  ) : (
+                    run.text
+                  ),
+                )}
+              </p>
             );
-          }
-          return (
-            <p class="text-copy leading-relaxed mb-4">
-              {highlight(paragraph).map((run) =>
-                run.bold ? (
-                  <strong class="text-heading">{run.text}</strong>
-                ) : (
-                  run.text
-                ),
-              )}
-            </p>
-          );
-        })
-      ) : (
-        <p class="text-copy leading-relaxed mb-8">
-          {highlight(book.description).map((run) =>
-            run.bold ? (
-              <strong class="text-heading">{run.text}</strong>
-            ) : (
-              run.text
-            ),
-          )}
-        </p>
-      )}
+          })
+        ) : (
+          <p class="text-copy leading-relaxed mb-8">
+            {highlight(description).map((run) =>
+              run.bold ? (
+                <strong class="text-heading">{run.text}</strong>
+              ) : (
+                run.text
+              ),
+            )}
+          </p>
+        ))}
 
       <div class="flex flex-wrap gap-4 mt-4">
         {book.hasExcerpt && (

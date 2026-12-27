@@ -31,7 +31,7 @@ export interface Book {
   slug?: string;
   title: string;
   subtitle?: string;
-  description: string;
+  description?: string;
   /** Phrase(s) in the description to bold. Defaults to the book's full title. */
   boldInDescription?: string | string[];
   coverImage: string;
@@ -183,6 +183,15 @@ export const books: Book[] = [
     excerptDescription: "Read selected poems free",
   },
   {
+    id: "book-10",
+    title: "Magic Space",
+    coverImage: "/images/book-10-cover.jpg",
+    category: "children",
+    buyLinks: [],
+    hasExcerpt: false,
+    inDevelopment: true,
+  },
+  {
     id: "book-3",
     slug: "how-to-say-no",
     title: "How to Say No",
@@ -239,3 +248,31 @@ export const books: Book[] = [
     excerptDescription: "Preview sample pages free",
   },
 ];
+
+const published = (category: BookCategory) =>
+  books.filter((b) => b.category === category && !b.inDevelopment);
+
+/** Homepage and menu sections, in order; empty ones are hidden. */
+export const bookSections: {
+  title: string;
+  menuTitle?: string;
+  books: Book[];
+}[] = [
+  {
+    title: "Coming Soon",
+    books: books.filter((b) => b.inDevelopment),
+  },
+  {
+    title: "Beekeeping Books",
+    menuTitle: "Beekeeping",
+    books: published("beekeeping"),
+  },
+  {
+    title: "Children's Books",
+    books: published("children"),
+  },
+  {
+    title: "Cozy Coloring Books",
+    books: published("coloring"),
+  },
+].filter((s) => s.books.length > 0);

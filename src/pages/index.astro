@@ -9,37 +9,22 @@ import Newsletter from "../components/Newsletter.astro";
 import Footer from "../components/Footer.astro";
 import ExcerptModal from "../components/ExcerptModal.astro";
 import ReviewScanModal from "../components/ReviewScanModal.astro";
-import { books } from "../data/books";
+import { bookSections } from "../data/books";
 
-const beekeepingBooks = books.filter((b) => b.category === "beekeeping");
-const childrensBooks = books.filter((b) => b.category === "children");
-const coloringBooks = books.filter((b) => b.category === "coloring");
+const sections = bookSections.flatMap((s) =>
+  s.books.map((book, i) => ({
+    book,
+    sectionTitle: i === 0 ? s.title : undefined,
+  })),
+);
 ---
 
 <Layout title="Rajko Radivojac — Author">
   <Nav />
   <main>
     <Hero />
-    {beekeepingBooks.map((book, i) => (
-      <BookSection
-        book={book}
-        index={i}
-        sectionTitle={i === 0 ? "Beekeeping Books" : undefined}
-      />
-    ))}
-    {childrensBooks.map((book, i) => (
-      <BookSection
-        book={book}
-        index={beekeepingBooks.length + i}
-        sectionTitle={i === 0 ? "Children's Books" : undefined}
-      />
-    ))}
-    {coloringBooks.map((book, i) => (
-      <BookSection
-        book={book}
-        index={beekeepingBooks.length + childrensBooks.length + i}
-        sectionTitle={i === 0 ? "Cozy Coloring Books" : undefined}
-      />
+    {sections.map((props, index) => (
+      <BookSection {...props} index={index} />
     ))}
     <Media />
     <About />
