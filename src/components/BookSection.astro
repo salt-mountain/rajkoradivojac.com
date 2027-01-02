@@ -111,7 +111,7 @@ function highlight(text: string): Array<{ text: string; bold: boolean }> {
               <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary" />
             </span>
             <span class="text-primary text-xs font-semibold uppercase tracking-wider">
-              Currently in Development
+              {book.statusLabel ?? "Currently in Development"}
             </span>
           </div>
         )

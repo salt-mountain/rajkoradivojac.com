@@ -40,6 +40,8 @@ export interface Book {
   hasExcerpt: boolean;
   excerptDescription?: string;
   inDevelopment?: boolean;
+  /** Badge text for upcoming books. */
+  statusLabel?: string;
   /** Publisher name; when set, the section shows a "Published by …" badge. */
   publisher?: string;
   /** Featured reviews / endorsements, highlighted in the book section. */
@@ -185,11 +187,15 @@ export const books: Book[] = [
   {
     id: "book-10",
     title: "Magic Space",
+    description:
+      "A mischievous little space, a curious boy, and an extraordinary adventure through the magical world of words.\n\nCurrently seeking literary representation.",
+    boldInDescription: "Currently seeking literary representation.",
     coverImage: "/images/book-10-cover.jpg",
     category: "children",
     buyLinks: [],
     hasExcerpt: false,
     inDevelopment: true,
+    statusLabel: "An unpublished children's picture book",
   },
   {
     id: "book-3",

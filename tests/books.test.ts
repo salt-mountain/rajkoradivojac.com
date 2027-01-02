@@ -40,7 +40,11 @@ describe("book sections", () => {
     for (const book of bookSections[0].books) {
       const start = html.indexOf(`id="${book.id}"`);
       const section = html.slice(start, html.indexOf("</section>", start));
-      expect(section).toContain("Currently in Development");
+      const label = (book.statusLabel ?? "Currently in Development").replace(
+        "'",
+        "&#39;",
+      );
+      expect(section).toContain(label);
       expect(section).toContain("Get Notified When Available");
     }
   });
