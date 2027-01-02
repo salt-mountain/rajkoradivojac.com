@@ -40,7 +40,7 @@ describe("book sections", () => {
     for (const book of bookSections[0].books) {
       const start = html.indexOf(`id="${book.id}"`);
       const section = html.slice(start, html.indexOf("</section>", start));
-      const label = (book.statusLabel ?? "Currently in Development").replace(
+      const label = (book.statusLabel ?? "Currently in Development").replaceAll(
         "'",
         "&#39;",
       );
